@@ -3,182 +3,43 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f5f3ed">
-    <title>Wild North — Canadian Nature Spots CMS</title>
-    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <meta name="theme-color" content="#183b32">
+    <meta name="description" content="Discover outdoor places and trails with Wild North.">
+    <title>Wild North</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="styles.css">
-    <script type="module" src="app.js"></script>
+    <script type="module" src="public.js"></script>
   </head>
   <body>
-    <main id="login-screen" class="login-screen">
-      <section class="login-card" aria-labelledby="login-title">
-        <div class="brand-mark" aria-hidden="true">WN</div>
-        <p class="eyebrow">WILD NORTH · CONTENT MANAGEMENT</p>
-        <h1 id="login-title">Welcome back</h1>
-        <p class="muted">Sign in to manage your Canadian nature spots.</p>
-        <form id="login-form" class="stack-form">
-          <label for="login-email">Email</label>
-          <input id="login-email" name="email" type="email" autocomplete="username" required>
-          <label for="login-password">Password</label>
-          <input id="login-password" name="password" type="password" autocomplete="current-password" required>
-          <button class="button button-primary button-wide" type="submit">Sign in</button>
-        </form>
-        <p id="login-message" class="message" role="status" aria-live="polite"></p>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Wild North home">
+        <span class="brand-mark" aria-hidden="true">WN</span>
+        <span>WILD NORTH</span>
+      </a>
+      <a class="header-link" href="login.html">Editor sign in <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main>
+
+      <section class="spots-section page-width" id="spots">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow eyebrow-dark">The Canadian outdoors collection</p>
+            <h2>Nature Spots in Canada</em></h2>
+          </div>
+          <label class="search-wrap">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+            <input id="spot-search" type="search" placeholder="Find a place..." autocomplete="off">
+          </label>
+        </div>
+        <p id="spots-status" class="status-message" role="status">Finding the good spots...</p>
+        <div id="spots-list" class="spot-grid" aria-live="polite"></div>
       </section>
     </main>
 
-    <div id="cms-screen" class="app-shell" hidden>
-      <aside class="sidebar">
-        <a class="brand" href="#" aria-label="Wild North CMS home">
-          <span class="brand-mark">WN</span>
-          <span><strong>Wild North</strong><small>CANADA FIELD GUIDE</small></span>
-        </a>
-        <p class="nav-label">COLLECTION</p>
-        <nav class="main-nav" aria-label="CMS sections">
-          <button class="nav-button is-active" type="button" data-view="spots">
-            <span aria-hidden="true">✳</span> List of Spots
-          </button>
-          <button class="nav-button" type="button" data-view="details">
-            <span aria-hidden="true">⌘</span> More Details
-          </button>
-        </nav>
-        <div class="sidebar-note">
-          <span class="status-dot"></span>
-          <span>Connected to your Firebase project</span>
-        </div>
-        <div class="account">
-          <div class="avatar" aria-hidden="true">A</div>
-          <div class="account-copy">
-            <strong id="account-email">Admin</strong>
-            <small>Administrator</small>
-          </div>
-          <button id="sign-out" class="icon-button" type="button" aria-label="Sign out" title="Sign out">↗</button>
-        </div>
-      </aside>
-
-      <section class="workspace">
-        <header class="topbar">
-          <div class="breadcrumb">CONTENT <span>/</span> <strong id="breadcrumb-current">LIST OF SPOTS</strong></div>
-          <span class="topbar-tag"><span class="status-dot"></span> LIVE DATABASE</span>
-        </header>
-
-        <div class="content">
-          <div id="global-message" class="global-message" role="status" aria-live="polite"></div>
-          <section id="spots-view" class="content-view">
-            <div class="page-heading">
-              <div>
-                <p class="eyebrow">CANADIAN FIELD GUIDE</p>
-                <h1>List of Spots</h1>
-                <p class="muted">Manage the nature locations in your Canada field guide.</p>
-              </div>
-              <span id="spot-count" class="count-pill">0 SPOTS</span>
-            </div>
-
-            <div class="management-layout">
-              <section class="panel list-panel" aria-labelledby="spots-list-title">
-                <div class="panel-heading">
-                  <div>
-                    <h2 id="spots-list-title">All spots</h2>
-                    <p class="muted">Name and location</p>
-                  </div>
-                  <label class="search-box">
-                    <span aria-hidden="true">⌕</span>
-                    <span class="visually-hidden">Search spots</span>
-                    <input id="spot-search" type="search" placeholder="Search spots">
-                  </label>
-                </div>
-                <div id="spots-list" class="record-list"></div>
-                <p id="spots-empty" class="empty-state">No spots yet. Add your first Canadian nature spot using the form.</p>
-              </section>
-
-              <section class="panel editor-panel" aria-labelledby="spot-form-title">
-                <div class="panel-heading">
-                  <div>
-                    <p class="eyebrow">SPOT INFORMATION</p>
-                    <h2 id="spot-form-title">Add a spot</h2>
-                  </div>
-                  <span class="form-step">01</span>
-                </div>
-                <form id="spot-form" class="stack-form">
-                  <input id="spot-id" name="id" type="hidden">
-                  <label for="spot-name">Name of spot <span>*</span></label>
-                  <input id="spot-name" name="name" type="text" placeholder="e.g. Moraine Lake" required maxlength="150">
-                  <label for="spot-location">Location <span>*</span></label>
-                  <input id="spot-location" name="location" type="text" placeholder="e.g. Banff National Park, Alberta" required maxlength="200">
-                  <label for="spot-image">Photo URL</label>
-                  <input id="spot-image" name="image" type="url" placeholder="https://example.com/photo.jpg">
-                  <p class="field-hint">Upload your image to GitHub first, then paste its public URL here.</p>
-                  <div class="form-actions">
-                    <button id="spot-cancel" class="button button-secondary" type="button" hidden>Cancel</button>
-                    <button id="spot-submit" class="button button-primary" type="submit">Add spot</button>
-                  </div>
-                </form>
-              </section>
-            </div>
-          </section>
-
-          <section id="details-view" class="content-view" hidden>
-            <div class="page-heading">
-              <div>
-                <p class="eyebrow">PLAN YOUR VISIT</p>
-                <h1>More Details</h1>
-                <p class="muted">Add opening hours, trail length, and key points for each spot.</p>
-              </div>
-              <span id="details-count" class="count-pill">0 SPOTS</span>
-            </div>
-
-            <div class="management-layout">
-              <section class="panel list-panel" aria-labelledby="details-list-title">
-                <div class="panel-heading">
-                  <div>
-                    <h2 id="details-list-title">Spot details</h2>
-                    <p class="muted">Visitor information for each location</p>
-                  </div>
-                  <label class="search-box">
-                    <span aria-hidden="true">⌕</span>
-                    <span class="visually-hidden">Search spot details</span>
-                    <input id="details-search" type="search" placeholder="Search details">
-                  </label>
-                </div>
-                <div id="details-list" class="record-list"></div>
-                <p id="details-empty" class="empty-state">Add a spot on the List of Spots page to start adding visitor details.</p>
-              </section>
-
-              <section class="panel editor-panel" aria-labelledby="details-form-title">
-                <div class="panel-heading">
-                  <div>
-                    <p class="eyebrow">VISITOR INFORMATION</p>
-                    <h2 id="details-form-title">Update spot details</h2>
-                  </div>
-                  <span class="form-step">02</span>
-                </div>
-                <form id="details-form" class="stack-form">
-                  <label for="details-spot">Name of spot <span>*</span></label>
-                  <select id="details-spot" name="spotId" required>
-                    <option value="">Select a spot</option>
-                  </select>
-                  <p id="details-location" class="selected-spot" aria-live="polite">Choose a spot to see its location.</p>
-                  <fieldset id="details-fields" disabled>
-                    <label for="spot-hours">Hours open</label>
-                    <input id="spot-hours" name="hoursOpen" type="text" placeholder="e.g. Daily, 8 am–8 pm" maxlength="150">
-                    <label for="spot-trail-length">Trail length</label>
-                    <input id="spot-trail-length" name="trailLength" type="text" placeholder="e.g. 5.2 km return" maxlength="100">
-                    <label for="spot-key-points">Key points to know</label>
-                    <textarea id="spot-key-points" name="keyPoints" rows="5" placeholder="Add one point per line"></textarea>
-                    <p class="field-hint">Enter each key point on a new line.</p>
-                    <div class="form-actions">
-                      <button id="details-submit" class="button button-primary" type="submit">Save details</button>
-                    </div>
-                  </fieldset>
-                </form>
-              </section>
-            </div>
-          </section>
-        </div>
-      </section>
-    </div>
+    <footer class="site-footer">
+      <a class="brand brand-footer" href="index.html"><span class="brand-mark" aria-hidden="true">WN</span><span>WILD NORTH</span></a>
+      <span class="footer-year">FIELD NOTES · <span id="current-year"></span></span>
+    </footer>
   </body>
 </html>

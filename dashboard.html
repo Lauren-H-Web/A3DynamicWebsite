@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#183b32">
+    <title>Manage spots — Wild North</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="dashboard.js"></script>
+  </head>
+  <body class="admin-page">
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Wild North home">
+        <span class="brand-mark" aria-hidden="true">WN</span>
+        <span>WILD NORTH</span>
+      </a>
+      <div class="header-actions">
+        <a class="header-link" href="index.html">View field guide <span aria-hidden="true">↗</span></a>
+        <button id="sign-out" class="text-button" type="button">Sign out</button>
+      </div>
+    </header>
+
+    <main class="dashboard-main page-width">
+      <div class="dashboard-heading">
+        <div>
+          <p class="eyebrow eyebrow-dark">Field guide editor</p>
+          <h1>Manage your spots.</em></h1>
+        </div>
+        <span id="spot-count" class="count-pill">0 spots</span>
+      </div>
+
+      <div class="dashboard-layout">
+        <section class="editor-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow eyebrow-dark" id="form-kicker">Add to the collection</p>
+              <h2 id="form-title">A new spot</h2>
+            </div>
+            <span class="panel-spark" aria-hidden="true">✳</span>
+          </div>
+          <form id="spot-form" class="form-stack">
+            <input id="spot-id" name="id" type="hidden">
+            <label for="name">Name of spot <span class="required-mark">*</span></label>
+            <input id="name" name="name" type="text" maxlength="100" placeholder="e.g. Cedar Ridge Lookout" required>
+            <label for="location">Location <span class="required-mark">*</span></label>
+            <input id="location" name="location" type="text" maxlength="160" placeholder="Park, region or nearest town" required>
+            <div class="form-row">
+              <div>
+                <label for="hoursOpen">Hours open <span class="required-mark">*</span></label>
+                <input id="hoursOpen" name="hoursOpen" type="text" maxlength="100" placeholder="Open year-round" required>
+              </div>
+              <div>
+                <label for="trailLength">Trail length <span class="required-mark">*</span></label>
+                <input id="trailLength" name="trailLength" type="text" maxlength="80" placeholder="4 km loop" required>
+              </div>
+            </div>
+            <label for="image">Image URL <span class="optional-mark">optional</span></label>
+            <input id="image" name="image" type="url" placeholder="https://...">
+            <p class="field-help">Upload your image to GitHub or another public host, then paste its URL here.</p>
+            <div class="form-row">
+              <div>
+                <label for="lat">Latitude <span class="optional-mark">optional</span></label>
+                <input id="lat" name="lat" type="number" step="any" min="-90" max="90" placeholder="43.6532">
+              </div>
+              <div>
+                <label for="lng">Longitude <span class="optional-mark">optional</span></label>
+                <input id="lng" name="lng" type="number" step="any" min="-180" max="180" placeholder="-79.3832">
+              </div>
+            </div>
+            <p class="field-help">Add both coordinates to show a map link on the public listing.</p>
+            <p id="form-message" class="form-message" role="alert" aria-live="polite"></p>
+            <div class="form-actions">
+              <button id="save-spot" class="button button-dark" type="submit">Save spot <span aria-hidden="true">→</span></button>
+              <button id="cancel-edit" class="button button-outline" type="button" hidden>Cancel edit</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="managed-spots">
+          <div class="list-heading">
+            <div>
+              <p class="eyebrow eyebrow-dark">Your collection</p>
+              <h2>All spots</h2>
+            </div>
+            <a class="subtle-link" href="index.html">Public view <span aria-hidden="true">↗</span></a>
+          </div>
+          <p id="dashboard-status" class="status-message" role="status">Loading your spots...</p>
+          <div id="managed-list" class="managed-list"></div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand brand-footer" href="index.html"><span class="brand-mark" aria-hidden="true">WN</span><span>WILD NORTH</span></a>
+      <span class="footer-year">FIELD NOTES · <span id="current-year"></span></span>
+    </footer>
+  </body>
+</html>

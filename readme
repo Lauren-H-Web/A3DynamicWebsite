@@ -1,0 +1,24 @@
+When using CoPilot make sure to include this information:
+
+We are using vanilla JavaScript 
+We are hosting this on GitHub Pages
+We are using the CDN to import the Firebase SDK
+
+We are using Realtime Database, and Authenication
+
+We are manually uploading files to GitHub and manually entering URLs in our CMS
+
+List of Spots
+-Name of spot
+-Location 
+-Hours open
+-Trail Length 
+-image
+-lng
+-lat
+
+MaKE A CSM TO Manage my list of spots:
+
+index.html -> public list of spots
+login.html -> login using atuh to manage spot
+dashbaord.html -> magase spots after loggin in

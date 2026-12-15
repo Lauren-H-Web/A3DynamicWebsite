@@ -1,59 +1,54 @@
-# Wild North CMS
+# Wild North field guide CMS
 
-A static, vanilla JavaScript CMS for a field guide to nature locations in Canada. It uses Firebase Authentication and Realtime Database, with the Firebase SDK imported from Google's CDN. It can be hosted on GitHub Pages and does not require a build step or server-side runtime.
+A static, vanilla JavaScript site for listing and managing outdoor spots. It uses Firebase Authentication and Realtime Database through the Firebase CDN and can be hosted on GitHub Pages without a build step.
 
 ## Set up Firebase
 
-1. Create a Firebase project and register a web app.
-2. In **Authentication → Sign-in method**, enable **Email/Password**. Create administrator accounts in the Firebase console; this CMS has no public sign-up form.
-3. Create a Realtime Database and copy its exact URL from the Realtime Database page in the Firebase console. It may use either the `firebasedatabase.app` or `firebaseio.com` domain.
-4. Copy the web app settings into `firebase-config.js`, including that exact URL as `databaseURL`. Do not guess this value from your project ID. Firebase web configuration is visible to visitors; access must be protected by Authentication and database rules.
-5. In **Authentication → Settings → Authorized domains**, add your GitHub Pages domain (for example, `username.github.io`).
-6. Manually upload the project files to your GitHub repository and enable GitHub Pages. Open the published site over HTTPS.
+1. In Firebase Authentication, enable **Email/Password** and create editor accounts in the Firebase console. There is no public sign-up form.
+2. Create a Realtime Database and copy its exact URL into `databaseURL` in `firebase-config.js`. Keep the rest of the Firebase web app configuration in that file up to date.
+3. Add your GitHub Pages host (for example, `username.github.io`) to Authentication's **Authorized domains**.
+4. Configure Realtime Database rules so the public can read the field guide but only authenticated users can edit spots:
 
-Example Realtime Database rules for an admin-only CMS:
+   ```json
+   {
+     "rules": {
+       ".read": false,
+       ".write": false,
+       "spots": {
+         ".read": true,
+         ".write": "auth != null"
+       }
+     }
+   }
+   ```
 
-```json
-{
-  "rules": {
-    ".read": "auth != null",
-    ".write": "auth != null"
-  }
-}
-```
+   These rules allow any signed-in account to manage spots. Only create trusted editor accounts. For stricter access, use Firebase custom claims and restrict writes to an admin claim.
+5. Upload the project files to your GitHub repository and enable GitHub Pages. Open the published site over HTTPS.
 
-These rules allow every authenticated account to read and edit the CMS. Only create accounts for trusted administrators. For stricter access control, use Firebase custom claims and check the admin claim in the rules.
+Firebase web configuration is visible to visitors; it is not a secret. Database rules and Authentication protect data access.
 
-## Data structure
+## Pages and spot data
 
-The CMS stores each location and its visitor details together under `spots`:
+- `index.html` displays the public list of spots and offers search by name or location.
+- `login.html` signs editors in with Firebase Email/Password Authentication.
+- `dashboard.html` is protected by a sign-in check and lets editors add, update, and delete spots.
+
+Spots are stored together under the Realtime Database path `spots/{id}`:
 
 ```text
-spots/{id}
-  name: "Moraine Lake"
-  location: "Banff National Park, Alberta"
-  image: "https://..."
-  hoursOpen: "Daily, 8 am–8 pm"
-  trailLength: "5.2 km return"
-  keyPoints: "Arrive early\nBring water\nCheck trail conditions"
+name: "Moraine Lake"
+location: "Banff National Park, Alberta"
+hoursOpen: "Daily, 8 am–8 pm"
+trailLength: "5.2 km return"
+image: "https://example.com/moraine-lake.jpg"
+lat: 51.3217
+lng: -116.186
 ```
 
-The **List of Spots** page manages the spot name, location, and optional photo URL. The **More Details** page manages hours, trail length, and key points for an existing spot. Both pages use the same record, so names and locations stay in sync. Enter key points on separate lines.
-
-Image files are not uploaded by the CMS. Manually upload images to GitHub or another public host, then paste the public `http` or `https` URL into the photo URL field.
-
-## Using the CMS
-
-- Sign in with an administrator account.
-- Add spots on **List of Spots**.
-- Select a spot or choose **Details** to enter or update its visitor information on **More Details**.
-- Use **Edit** to update a spot's name, location, or photo URL. Deleting a spot also deletes its visitor details.
-- Search each page using its search field.
-
-This version reads and writes to the Realtime Database path `spots`. Existing `wildCats` and `families` data, if present, is left untouched and is not shown in this CMS.
+Name, location, hours, and trail length are required. The photo URL and coordinates are optional; add both coordinates to show a Google Maps link. Images are not uploaded by the CMS: upload them manually to GitHub or another public host, then paste the public `http` or `https` URL into the dashboard.
 
 ## Troubleshooting
 
-- A Realtime Database warning about its URL usually means `databaseURL` is missing or does not exactly match the instance URL shown in the Firebase console. The app requires an explicit URL and will keep sign-in disabled while the sample `YOUR_DATABASE_URL` value remains.
-- An Identity Toolkit `400` means Firebase Authentication rejected the request. The CMS displays a more specific message for common cases; also check the request's response body in the browser's Network panel. Confirm Email/Password is enabled, the administrator account and password are correct, the API key is copied correctly, and the site's domain is authorized.
-- A missing favicon is cosmetic; the project includes `favicon.svg` to avoid that request returning 404.
+- Make sure `databaseURL` exactly matches the URL shown for your Realtime Database.
+- If Firebase Authentication rejects sign-in, confirm Email/Password is enabled, the editor account exists, the password is correct, and the GitHub Pages host is authorized.
+- If the public list cannot load, check the database rules allow reads at `spots`. If a save fails, check that the user is signed in and has write permission.
