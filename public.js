@@ -56,16 +56,19 @@ function createSpotCard(spot) {
   details.className = "spot-details";
   if (spot.hoursOpen) {
     const hours = document.createElement("p");
-    hours.innerHTML = '<span class="detail-symbol" aria-hidden="true">◷</span>';
-    hours.append(document.createTextNode(` ${spot.hoursOpen}`));
+    hours.append(document.createTextNode(`Hours Open: ${spot.hoursOpen}`));
     details.append(hours);
   }
-  if (spot.trailLength) {
+ if (spot.trailLength) {
     const trail = document.createElement("p");
-    trail.innerHTML = '<span class="detail-symbol" aria-hidden="true">↗</span>';
-    trail.append(document.createTextNode(` ${spot.trailLength}`));
+    trail.append(document.createTextNode(`Trail Length: ${spot.trailLength}`));
     details.append(trail);
-  }
+}
+ if (spot.lngValue) {
+    const lng = document.createElement("p");
+    lng.append(document.createTextNode(`Longitude: ${spot.lngValue}`));
+    details.append(lng);
+}
   if (Number.isFinite(spot.lat) && Number.isFinite(spot.lng)) {
     const mapLink = document.createElement("a");
     mapLink.className = "map-link";
